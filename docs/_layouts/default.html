@@ -24,10 +24,10 @@
 {% if site.app_store_id != "" %}<meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">{% endif %}
 <link rel="icon" type="image/png" href="{{ '/images/site/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/images/site/touch-icon.png' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 {% if page.home %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tapedrift","url":"{{ '/' | absolute_url }}"}</script>{% endif %}
-{% if page.deck %}<script src="{{ '/assets/demo.js' | relative_url }}" defer></script>{% endif %}
+{% if page.deck %}<script src="{{ '/assets/demo.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
