@@ -48,4 +48,4 @@ When pitch follows speed, as it does on tape or vinyl, every step also makes the
 | 0.75× | −5.0 semitones | 4:00 |
 | 0.70× | −6.2 semitones | 4:17 |
 
-Around 0.85× to 0.90× still sounds like the same singer. By 0.75× voices turn deep and heavy, which is the sound people usually mean by slowed music. [More about slowed and screwed music]({{ '/slowed-and-screwed-music/' | relative_url }}).
+Around 0.85× to 0.90× still sounds like the same singer. By 0.75× voices turn deep and heavy, which is the sound people usually mean by slowed music. [More about chopped and screwed music]({{ '/chopped-and-screwed-music/' | relative_url }}).

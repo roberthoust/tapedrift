@@ -31,7 +31,7 @@ After slowing the song, select it again and open the **Reverb** effect. Start wi
 - **Listen to the voice.** When you can't follow the words any more, go back a step.
 - **Check the bass on headphones.** Slowing lowers it, and small speakers may not play it at all.
 
-See the [table of speeds and tempos]({{ '/slowed-and-screwed-music/' | relative_url }}) for numbers.
+See the [table of speeds and tempos]({{ '/chopped-and-screwed-music/' | relative_url }}) for numbers.
 
 ## Before you share it
 
