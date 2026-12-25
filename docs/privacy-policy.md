@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy
+description: "What Tapedrift stores on your iPhone, what it looks up online, and what it never collects."
 permalink: /privacy/
 ---
 

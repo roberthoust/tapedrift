@@ -1,0 +1,115 @@
+---
+title: Tapedrift
+home: true
+full_title: "Tapedrift: slow down songs on iPhone"
+description: "Tapedrift is an iPhone music player that slows songs down like tape, speed and pitch together. It plays the MP3 and FLAC files you own. Try it in your browser."
+---
+<section class="hero">
+  <div class="ribbon" aria-hidden="true"><div class="wave"></div></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span>Too fast.</span> <span class="amber">Slow it down.</span></h1>
+      <p class="lede">An iPhone music player that bends speed and pitch together, like tape.</p>
+      <p class="status">{% if site.app_store_url != "" %}<a class="button" href="{{ site.app_store_url }}">Download on the App Store</a>{% else %}Coming soon to the App Store{% endif %}</p>
+      {% if site.signup_url != "" and site.app_store_url == "" %}<p><a href="{{ site.signup_url }}">Email me when it's out</a></p>{% endif %}
+    </div>
+    <div class="deck" id="deck" role="group" aria-label="Try the tape speed control" data-audio="{{ '/media/demo-beat.m4a' | relative_url }}">
+      <svg class="cassette" viewBox="0 0 680 450" aria-hidden="true">
+        <defs><clipPath id="shell"><rect x="40" y="10" width="630" height="396" rx="44"/></clipPath></defs>
+        <rect x="10" y="44" width="630" height="396" rx="44" fill="#5E3514"/>
+        <rect x="20" y="33" width="630" height="396" rx="44" fill="#A85A1C"/>
+        <rect x="30" y="22" width="630" height="396" rx="44" fill="#F28A2E"/>
+        <g clip-path="url(#shell)">
+          <rect x="40" y="10" width="630" height="396" fill="#FFF6EA"/>
+          <path d="M40 296C150 256 250 262 355 290S560 312 670 262V406H40Z" fill="#FFD27A"/>
+          <path d="M40 322C150 284 250 290 355 316S560 338 670 290V406H40Z" fill="#FFB04A"/>
+          <path d="M40 348C150 312 250 318 355 342S560 364 670 318V406H40Z" fill="#F28A2E"/>
+          <path d="M40 376C150 342 250 348 355 370S560 390 670 348V406H40Z" fill="#C8601F"/>
+        </g>
+        <rect x="92" y="98" width="526" height="148" rx="74" fill="#15100B"/>
+        {% include reel.html x="168" %}{% include reel.html x="542" %}
+        <text id="tapeRate" x="355" y="180" text-anchor="middle" class="t-rate">1.00×</text>
+        <text id="tapeName" x="355" y="212" text-anchor="middle" class="t-name">Normal speed</text>
+      </svg>
+      <div class="fader">
+        <button type="button" class="step" data-step="-0.05" aria-label="Slower">−</button>
+        <div class="track">
+          <input id="rate" type="range" min="0.7" max="1.2" step="0.01" value="1" aria-label="Tape speed" aria-valuetext="1.00 times, normal speed">
+          <div class="marks" aria-hidden="true"><span style="left:0">0.70×</span><span style="left:60%">1.00×</span><span style="left:100%">1.20×</span></div>
+        </div>
+        <button type="button" class="step" data-step="0.05" aria-label="Faster">+</button>
+      </div>
+      <button type="button" class="button play{% if site.app_store_url != "" %} quiet{% endif %}" id="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><span id="playLabel">Play the beat</span></button>
+      <p class="hint" id="hint" role="status">Press play, then drag the tape.</p>
+      <noscript><p class="hint">The demo needs JavaScript. The rest of this page works without it.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="wrap film">
+  <div class="film-copy">
+    <h2>Now it hits.</h2>
+    <p>In this 23-second video, a song plays at full speed, then slows to 0.70×. After that, you get a quick look around the library. The artists and albums shown are made up.</p>
+  </div>
+  <video controls playsinline preload="none" width="720" height="1280" poster="{{ '/media/tapedrift-poster.jpg' | relative_url }}" aria-label="Tapedrift video: a song slows from 1.00× to 0.70×, followed by the library, an album and the price">
+    <source src="{{ '/media/tapedrift.mp4' | relative_url }}" type="video/mp4">
+  </video>
+</section>
+
+<section class="wrap features" aria-label="What Tapedrift does">
+  <article>
+    <div class="phone"><img src="{{ '/images/site/player.jpg' | relative_url }}" width="600" height="1304" loading="lazy" alt="The Tapedrift player with a song slowed to 0.85×, 2.8 semitones lower"></div>
+    <h2>Slow it down, speed it up</h2>
+    <p>Pitch follows speed like it does on tape. Unlink them to change one without the other.</p>
+  </article>
+  <article>
+    <div class="phone"><img src="{{ '/images/site/eq.jpg' | relative_url }}" width="600" height="1304" loading="lazy" alt="The Tapedrift equalizer with five faders set to Bass Boost"></div>
+    <h2>Push the low end</h2>
+    <p>A five-band equalizer with presets such as Bass Boost and Lo-Fi, or save your own. Part of Pro.</p>
+  </article>
+  <article>
+    <div class="phone"><img src="{{ '/images/site/library.jpg' | relative_url }}" width="600" height="1304" loading="lazy" alt="The Tapedrift library showing albums with their covers"></div>
+    <h2>Play files you own</h2>
+    <p>MP3, FLAC, M4A, WAV and more, straight from your folders. Missing titles and covers get filled in.</p>
+  </article>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <h2>Listening is free. Pro is $9.99, once.</h2>
+    <p class="lede">No subscription, no ads, no account.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro, $9.99 once</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Play your music files</th><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Playlists, albums and covers</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Change speed and pitch</th><td>3 songs a day</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Equalizer</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Play from Dropbox</th><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">US price. The App Store shows the price in your currency.</p>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>When does it come out?</summary><p>{% if site.app_store_url != "" %}It's out. <a href="{{ site.app_store_url }}">Get it on the App Store</a>.{% else %}Soon. The app is finished and being prepared for the App Store. We don't have a date to promise yet.{% endif %}</p></details>
+    <details><summary>Does it work with Spotify or Apple Music?</summary><p>No. Tapedrift plays music files you have, like MP3s you bought, ripped from CDs or made yourself. Copy-protected files, including Apple Music downloads, don't play.</p></details>
+    <details><summary>Which iPhones does it run on?</summary><p>Any iPhone with iOS 17 or later. It's an iPhone app only.</p></details>
+    <details><summary>Does it change my files?</summary><p>No. Tapedrift reads your music where it is. Speed, pitch and equalizer changes happen while you listen, and the file stays as it was.</p></details>
+    <details><summary>Can I save or share a slowed version?</summary><p>No. Tapedrift is a player, so it doesn't export new files.</p></details>
+    <details><summary>What do you know about me?</summary><p>Nothing. There's no account, no ads and no tracking. When a song is missing details, the app looks it up in a public music database. The <a href="{{ '/privacy/' | relative_url }}">privacy policy</a> says exactly what is sent.</p></details>
+    <p>Something else? <a href="{{ '/support/' | relative_url }}">Visit support</a>.</p>
+  </div>
+</section>
+
+<section class="wrap guides">
+  <h2>Guides</h2>
+  <ul>
+    <li><a href="{{ '/slow-down-a-song-on-iphone/' | relative_url }}">How to slow down a song on iPhone</a></li>
+    <li><a href="{{ '/play-flac-on-iphone/' | relative_url }}">How to play FLAC files on iPhone</a></li>
+    <li><a href="{{ '/slowed-and-screwed-music/' | relative_url }}">Slowed and screwed music, explained</a></li>
+  </ul>
+</section>

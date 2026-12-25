@@ -1,5 +1,6 @@
 ---
 title: Support
+description: "Help with Tapedrift, the iPhone music player: adding music, supported formats, Pro, refunds and contact."
 permalink: /support/
 ---
 
