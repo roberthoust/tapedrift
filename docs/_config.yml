@@ -2,11 +2,11 @@
 title: Tapedrift
 description: A music player for the music you own.
 
-# Address of the site. When tapedrift.app is connected in GitHub's Pages settings, change to:
-#   url: https://tapedrift.app
-#   baseurl: ""
-url: https://roberthoust.github.io
-baseurl: /tapedrift
+# Address of the site. The domain itself is set in the CNAME file. GitHub forwards the old
+# roberthoust.github.io/tapedrift addresses here, and the app links to those, so keep the
+# /support/ and /privacy/ pages where they are.
+url: https://tapedrift.app
+baseurl: ""
 
 # Launch day: paste the App Store link and the app's number. Every "Coming soon" becomes a
 # download button, and iPhone Safari shows Apple's own app banner.
