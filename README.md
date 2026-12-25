@@ -64,7 +64,7 @@ They're copied from the app and depend on other parts of it, so they don't build
 
 ## Links
 
-[Support](https://roberthoust.github.io/tapedrift/support/) · [Privacy policy](https://roberthoust.github.io/tapedrift/privacy/)
+[Support](https://tapedrift.app/support/) · [Privacy policy](https://tapedrift.app/privacy/)
 
 ## License
 
