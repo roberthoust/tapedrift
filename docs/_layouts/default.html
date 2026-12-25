@@ -7,7 +7,7 @@
 {% assign head_description = page.description | default: site.description %}
 <title>{{ head_title | escape }}</title>
 <meta name="description" content="{{ head_description | escape }}">
-{% if page.launch and site.signup_form == "" %}<meta name="robots" content="noindex">
+{% if page.noindex or page.launch and site.signup_form == "" %}<meta name="robots" content="noindex">
 {% endif %}<link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta name="theme-color" content="#33261B">
 <meta name="color-scheme" content="dark">
