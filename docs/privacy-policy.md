@@ -12,10 +12,10 @@ Tapedrift is a music player for music you already own. It's made by {{ site.deve
 
 ## The short version
 
-- **{% if site.signup_url != "" %}The app doesn't{% else %}We don't{% endif %} collect your personal data.** Tapedrift has no accounts, no sign-up, no analytics, no ads and no tracking, and we don't run a server that receives your data.
+- **{% if site.signup_form != "" %}The app doesn't{% else %}We don't{% endif %} collect your personal data.** Tapedrift has no accounts, no sign-up, no analytics, no ads and no tracking, and we don't run a server that receives your data.
 - **Your library stays on your device.** Song details, playlists and settings are stored on your iPhone.
 - **To fill in missing song and album details, Tapedrift looks them up** in two free public music databases, MusicBrainz and the Cover Art Archive (details below).
-{% if site.signup_url != "" %}- **The launch email list on our website is separate and optional.** If you join it, we keep your email address to tell you about Tapedrift (details below).
+{% if site.signup_form != "" %}- **The launch email list on our website is separate and optional.** If you join it, we keep your email address to tell you about Tapedrift (details below).
 - **We never sell your information.**{% else %}- **We never sell or share your information**, because we don't have it.{% endif %}
 
 ## Information stored on your device
@@ -51,7 +51,7 @@ If you choose to connect Dropbox, you sign in on Dropbox's own page. Tapedrift n
 
 Tapedrift Pro is purchased through Apple's App Store. Apple handles the payment; we never see your payment details or Apple ID. Apple's privacy policy applies to purchases.
 
-{% if site.signup_url != "" %}## Launch email list (website only)
+{% if site.signup_form != "" %}## Launch email list (website only)
 
 If you sign up on our website, we collect the email address you enter and use it only to send you news about Tapedrift, such as its release. The list is run for us by Kit (kit.com), which stores your address and shows us basic statistics such as whether an email was opened or a link was clicked. Kit's [Privacy Policy](https://kit.com/privacy) applies to how it handles data.
 
@@ -63,7 +63,7 @@ Tapedrift isn't directed at children under 13, and it doesn't collect personal i
 
 ## Your choices and rights
 
-{% if site.signup_url != "" %}Unless you joined the launch email list, we don't{% else %}Because we don't{% endif %} collect or hold personal data about you, {% if site.signup_url != "" %}so {% endif %}there's nothing for us to access, correct, export or delete on our side. You control everything Tapedrift stores: remove folders in Settings, or delete the app to remove its data from your device. We don't sell or share personal information, as defined by laws such as the California Consumer Privacy Act or the EU/UK GDPR.
+{% if site.signup_form != "" %}Unless you joined the launch email list, we don't{% else %}Because we don't{% endif %} collect or hold personal data about you, {% if site.signup_form != "" %}so {% endif %}there's nothing for us to access, correct, export or delete on our side. You control everything Tapedrift stores: remove folders in Settings, or delete the app to remove its data from your device. We don't sell or share personal information, as defined by laws such as the California Consumer Privacy Act or the EU/UK GDPR.
 
 ## Changes to this policy
 

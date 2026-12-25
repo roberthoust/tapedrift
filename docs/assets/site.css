@@ -82,6 +82,18 @@ input[type=range]::-moz-range-thumb{width:34px;height:44px;border:0;border-radiu
 .tool .lede{max-width:none}
 .tool .deck{margin-top:22px}
 .tool .hint{overflow-wrap:anywhere}
+.launch{padding-block:clamp(12px,4vw,56px) clamp(56px,8vw,100px)}
+.launch h1{font-size:clamp(2.7rem,6vw,4.6rem)}
+.launch .lede{margin:1em 0 1.4em}
+.mail label{display:block;font-weight:700;margin-bottom:10px}
+.mail div{display:flex;gap:10px}
+.mail input{flex:1;min-width:0;min-height:56px;padding:0 20px;border:2px solid #8A7360;border-radius:28px;background:var(--bg);color:var(--cream);font:inherit}
+.mail input::placeholder{color:#A8957F;opacity:1}
+.mail input:focus-visible{outline-offset:2px;border-radius:28px}
+.mail .button{flex:none}
+.mail .small{margin:12px 0 0}
+.facts{list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.facts li{padding:5px 0}
 .join{padding-bottom:clamp(64px,9vw,110px)}
 .join p{color:var(--soft);margin:.7em 0 1.2em}
 
@@ -167,3 +179,4 @@ details p{color:var(--soft);max-width:62ch}
 }
 @media (max-width:480px){h1{font-size:min(3.35rem,14vw)}body{font-size:1.0625rem}table{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:460px){.mail div{flex-direction:column}.mail input{flex:none;width:100%}.mail .button{width:100%}}

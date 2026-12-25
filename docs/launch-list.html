@@ -1,0 +1,28 @@
+---
+title: Get an email when Tapedrift is out
+full_title: "Tapedrift launch list: hear when the iPhone app is out"
+description: "Tapedrift is an iPhone music player that slows down the songs you own, like tape. Leave your email and hear when it's on the App Store."
+permalink: /launch-list/
+wide: true
+launch: true
+deck: true
+---
+<section class="wrap hero-grid launch">
+  <div>
+    <h1>Too fast. <span class="amber">Slow it down.</span></h1>
+    <p class="lede">Tapedrift is an iPhone music player that slows down the songs you own, like tape.</p>
+    {% if site.app_store_url != "" %}<p><a class="button" href="{{ site.app_store_url }}">Download on the App Store</a></p>
+    {% elsif site.signup_form != "" %}<form class="mail" action="{{ site.signup_form }}" method="post">
+      <label for="email">Get an email when it's out</label>
+      <div><input id="email" type="email" name="email_address" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="button" type="submit">Email me</button></div>
+      <p class="small">Look for a message asking you to confirm. We'll only write about Tapedrift, and you can unsubscribe any time. <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p>
+    </form>
+    {% else %}<p class="status">Coming soon to the App Store</p>{% endif %}
+    <ul class="facts">
+      <li>Plays your MP3, FLAC and M4A files</li>
+      <li>Free to listen, and free to slow down 3 songs a day</li>
+      <li>Pro is $9.99 once. No subscription, no ads</li>
+    </ul>
+  </div>
+  {% include deck.html %}
+</section>
