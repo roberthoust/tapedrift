@@ -1,7 +1,8 @@
 ---
 title: Tapedrift
 home: true
-full_title: "Tapedrift: slow down songs on iPhone"
+deck: true
+full_title: "Tapedrift Music Player: slow down songs on iPhone"
 description: "Tapedrift is an iPhone music player that slows songs down like tape, speed and pitch together. It plays the MP3 and FLAC files you own. Try it in your browser."
 ---
 <section class="hero">
@@ -11,37 +12,11 @@ description: "Tapedrift is an iPhone music player that slows songs down like tap
       <h1><span>Too fast.</span> <span class="amber">Slow it down.</span></h1>
       <p class="lede">An iPhone music player that bends speed and pitch together, like tape.</p>
       <p class="status">{% if site.app_store_url != "" %}<a class="button" href="{{ site.app_store_url }}">Download on the App Store</a>{% else %}Coming soon to the App Store{% endif %}</p>
-      {% if site.signup_url != "" and site.app_store_url == "" %}<p><a href="{{ site.signup_url }}">Email me when it's out</a></p>{% endif %}
+      {% include signup.html class="on-wide" %}
     </div>
-    <div class="deck" id="deck" role="group" aria-label="Try the tape speed control" data-audio="{{ '/media/demo-beat.m4a' | relative_url }}">
-      <svg class="cassette" viewBox="0 0 680 450" aria-hidden="true">
-        <defs><clipPath id="shell"><rect x="40" y="10" width="630" height="396" rx="44"/></clipPath></defs>
-        <rect x="10" y="44" width="630" height="396" rx="44" fill="#5E3514"/>
-        <rect x="20" y="33" width="630" height="396" rx="44" fill="#A85A1C"/>
-        <rect x="30" y="22" width="630" height="396" rx="44" fill="#F28A2E"/>
-        <g clip-path="url(#shell)">
-          <rect x="40" y="10" width="630" height="396" fill="#FFF6EA"/>
-          <path d="M40 296C150 256 250 262 355 290S560 312 670 262V406H40Z" fill="#FFD27A"/>
-          <path d="M40 322C150 284 250 290 355 316S560 338 670 290V406H40Z" fill="#FFB04A"/>
-          <path d="M40 348C150 312 250 318 355 342S560 364 670 318V406H40Z" fill="#F28A2E"/>
-          <path d="M40 376C150 342 250 348 355 370S560 390 670 348V406H40Z" fill="#C8601F"/>
-        </g>
-        <rect x="92" y="98" width="526" height="148" rx="74" fill="#15100B"/>
-        {% include reel.html x="168" %}{% include reel.html x="542" %}
-        <text id="tapeRate" x="355" y="180" text-anchor="middle" class="t-rate">1.00×</text>
-        <text id="tapeName" x="355" y="212" text-anchor="middle" class="t-name">Normal speed</text>
-      </svg>
-      <div class="fader">
-        <button type="button" class="step" data-step="-0.05" aria-label="Slower">−</button>
-        <div class="track">
-          <input id="rate" type="range" min="0.7" max="1.2" step="0.01" value="1" aria-label="Tape speed" aria-valuetext="1.00 times, normal speed">
-          <div class="marks" aria-hidden="true"><span style="left:0">0.70×</span><span style="left:60%">1.00×</span><span style="left:100%">1.20×</span></div>
-        </div>
-        <button type="button" class="step" data-step="0.05" aria-label="Faster">+</button>
-      </div>
-      <button type="button" class="button play{% if site.app_store_url != "" %} quiet{% endif %}" id="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><span id="playLabel">Play the beat</span></button>
-      <p class="hint" id="hint" role="status">Press play, then drag the tape.</p>
-      <noscript><p class="hint">The demo needs JavaScript. The rest of this page works without it.</p></noscript>
+    <div>
+    {% include deck.html %}
+    {% include signup.html class="on-phone" %}
     </div>
   </div>
 </section>
@@ -103,16 +78,25 @@ description: "Tapedrift is an iPhone music player that slows songs down like tap
     <details><summary>Which iPhones does it run on?</summary><p>Any iPhone with iOS 17 or later. It's an iPhone app only.</p></details>
     <details><summary>Does it change my files?</summary><p>No. Tapedrift reads your music where it is. Speed, pitch and equalizer changes happen while you listen, and the file stays as it was.</p></details>
     <details><summary>Can I save or share a slowed version?</summary><p>No. Tapedrift is a player, so it doesn't export new files.</p></details>
-    <details><summary>What do you know about me?</summary><p>Nothing. There's no account, no ads and no tracking. When a song is missing details, the app looks it up in a public music database. The <a href="{{ '/privacy/' | relative_url }}">privacy policy</a> says exactly what is sent.</p></details>
+    <details><summary>What do you know about me?</summary><p>The app sends us nothing. There's no account, no ads and no tracking. When a song is missing details, the app looks it up in a public music database. The <a href="{{ '/privacy/' | relative_url }}">privacy policy</a> says exactly what is sent.</p></details>
     <p>Something else? <a href="{{ '/support/' | relative_url }}">Visit support</a>.</p>
   </div>
 </section>
 
+{% if site.signup_url != "" and site.app_store_url == "" %}<section class="wrap join">
+  <h2>Be first to press play</h2>
+  <p>We'll email you when Tapedrift is on the App Store. Unsubscribe any time.</p>
+  {% include signup.html %}
+</section>{% endif %}
+
 <section class="wrap guides">
   <h2>Guides</h2>
   <ul>
+    <li><a href="{{ '/slow-down-a-song-online/' | relative_url }}">Slow down your own song, right here in the browser</a></li>
     <li><a href="{{ '/slow-down-a-song-on-iphone/' | relative_url }}">How to slow down a song on iPhone</a></li>
     <li><a href="{{ '/play-flac-on-iphone/' | relative_url }}">How to play FLAC files on iPhone</a></li>
+    <li><a href="{{ '/play-mp3-on-iphone/' | relative_url }}">How to play MP3 files on iPhone without iTunes</a></li>
+    <li><a href="{{ '/make-a-slowed-song/' | relative_url }}">How to make a slowed version of a song</a></li>
     <li><a href="{{ '/slowed-and-screwed-music/' | relative_url }}">Slowed and screwed music, explained</a></li>
   </ul>
 </section>

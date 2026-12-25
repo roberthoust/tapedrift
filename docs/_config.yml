@@ -13,9 +13,13 @@ baseurl: /tapedrift
 app_store_url: ""
 app_store_id: ""
 
-# Optional link to an email signup page. Empty = no signup shown.
-# Update the privacy policy before filling this in.
+# Link to the Kit signup page. Empty = no signup shown anywhere.
+# Filling it in also adds the "Launch email list" part of the privacy policy: change
+# privacy_effective_date below on the same day.
 signup_url: ""
+
+# Optional code from Google Search Console ("HTML tag" method). Not needed with DNS verification.
+google_site_verification: ""
 
 # Shown on every page that needs a contact. Change it here only.
 support_email: tapedrift@icloud.com
