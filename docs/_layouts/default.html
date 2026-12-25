@@ -7,7 +7,8 @@
 {% assign head_description = page.description | default: site.description %}
 <title>{{ head_title | escape }}</title>
 <meta name="description" content="{{ head_description | escape }}">
-<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.launch and site.signup_form == "" %}<meta name="robots" content="noindex">
+{% endif %}<link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta name="theme-color" content="#33261B">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="{% if page.guide %}article{% else %}website{% endif %}">
@@ -46,7 +47,7 @@
   <img src="{{ '/images/site/touch-icon.png' | relative_url }}" width="64" height="64" alt="">
   <div>
     <p><strong>Tapedrift is our music player for iPhone.</strong> It plays the files you own and slows them down like tape. {% if site.app_store_url == "" %}Coming soon to the App Store.{% endif %}</p>
-    <p>{% if site.app_store_url != "" %}<a href="{{ site.app_store_url }}">Download on the App Store</a>{% elsif site.signup_url != "" %}<a href="{{ site.signup_url }}">Email me when it's out</a>{% else %}<a href="{{ '/' | relative_url }}">Hear a beat slow down on the home page</a>{% endif %}</p>
+    <p>{% if site.app_store_url != "" %}<a href="{{ site.app_store_url }}">Download on the App Store</a>{% elsif site.signup_form != "" %}<a href="{{ '/launch-list/' | relative_url }}">Email me when it's out</a>{% else %}<a href="{{ '/' | relative_url }}">Hear a beat slow down on the home page</a>{% endif %}</p>
   </div>
 </aside>
 {% endif %}
