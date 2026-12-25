@@ -17,7 +17,7 @@ app_store_id: ""
 # (Grow > Landing Pages & Forms > your form > Embed > HTML). Empty = no signup shown anywhere.
 # Filling it in also adds the "Launch email list" part of the privacy policy: change
 # privacy_effective_date below on the same day.
-signup_form: ""
+signup_form: "https://app.kit.com/forms/10382517/subscriptions"
 
 # Optional code from Google Search Console ("HTML tag" method). Not needed with DNS verification.
 google_site_verification: ""
@@ -25,7 +25,7 @@ google_site_verification: ""
 # Shown on every page that needs a contact. Change it here only.
 support_email: tapedrift@icloud.com
 developer: Robert Houst
-privacy_effective_date: December 16, 2026
+privacy_effective_date: December 25, 2026
 
 defaults:
   - scope: { path: "" }
