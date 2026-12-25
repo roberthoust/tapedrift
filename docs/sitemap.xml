@@ -3,6 +3,6 @@ layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% assign paths = "/,/slow-down-a-song-online/,/slow-down-a-song-on-iphone/,/play-mp3-on-iphone/,/make-a-slowed-song/,/play-flac-on-iphone/,/slowed-and-screwed-music/,/support/,/privacy/" | split: "," %}{% for path in paths %}<url><loc>{{ path | absolute_url }}</loc></url>
+{% assign paths = "/,/slow-down-a-song-online/,/slow-down-a-song-on-iphone/,/play-mp3-on-iphone/,/make-a-slowed-song/,/play-flac-on-iphone/,/chopped-and-screwed-music/,/support/,/privacy/" | split: "," %}{% for path in paths %}<url><loc>{{ path | absolute_url }}</loc></url>
 {% endfor %}{% if site.signup_form != "" and site.app_store_url == "" %}<url><loc>{{ "/launch-list/" | absolute_url }}</loc></url>
 {% endif %}</urlset>
