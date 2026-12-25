@@ -1,5 +1,7 @@
 // The tape demo: a looped beat whose speed and pitch follow the slider, like tape.
 // Nothing is downloaded or played until the visitor presses play.
+// On the "slow down a song online" page the visitor can also open a file of their own. It is
+// played straight from their device and never uploaded.
 (function () {
   const deck = document.getElementById('deck');
   if (!deck) return;
@@ -15,6 +17,10 @@
 
   let rate = 1, context, gain, buffer, loading, source, playing = false, position = 0, lastFrame = 0;
 
+  // The visitor's own song, once they open one.
+  let own = null;
+  const file = document.getElementById('file'), seek = document.getElementById('seek');
+
   function setRate(value) {
     rate = Math.min(MAX, Math.max(MIN, Math.round(value * 100) / 100));
     const normal = Math.abs(rate - 1) < 0.001;
@@ -26,6 +32,7 @@
     tapeName.textContent = name;
     deck.classList.toggle('bent', !normal);
     // A short glide, so steps sound like a motor changing speed and not like a click.
+    if (own) own.playbackRate = own.defaultPlaybackRate = rate;
     if (source) source.playbackRate.setTargetAtTime(rate, context.currentTime, 0.04);
   }
 
@@ -47,7 +54,7 @@
     if (!stillness.matches) {
       position += seconds * rate;
       reels.forEach(reel => reel.setAttribute('transform', 'rotate(' + (-position * 70 % 360).toFixed(1) + ')'));
-      wave.style.transform = 'translateX(' + -(position * 45 % 800).toFixed(1) + 'px)';
+      if (wave) wave.style.transform = 'translateX(' + -(position * 45 % 800).toFixed(1) + 'px)';
     }
     requestAnimationFrame(frame);
   }
@@ -55,13 +62,14 @@
   function show(on) {
     playing = on;
     deck.classList.toggle('playing', on);
-    playLabel.textContent = on ? 'Pause' : 'Play the beat';
+    playLabel.textContent = on ? 'Pause' : own ? 'Play' : 'Play the beat';
     if (on) { lastFrame = performance.now(); requestAnimationFrame(frame); }
   }
 
   let wanted = false;
   async function play() {
     wanted = true;
+    if (own) return own.play().catch(() => {});
     // Lets sound through when the iPhone's ring switch is on silent (Safari 16.4 and later).
     if (navigator.audioSession) navigator.audioSession.type = 'playback';
     try {
@@ -100,6 +108,7 @@
 
   function pause() {
     wanted = false;
+    if (own) return own.pause();
     if (source) { source.stop(); source.disconnect(); source = null; }
     if (playing) { show(false); }
   }
@@ -125,7 +134,41 @@
   });
   ['pointerup', 'pointercancel'].forEach(name => cassette.addEventListener(name, () => { grab = null; }));
 
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !own) pause(); });
+  if (file) {
+    const clock = document.getElementById('clock'), label = document.getElementById('fileLabel');
+    const time = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    file.addEventListener('change', () => {
+      const song = file.files[0];
+      if (!song) return;
+      pause();
+      if (!own) {
+        own = new Audio();
+        // Off = pitch follows speed, like tape.
+        own.preservesPitch = own.webkitPreservesPitch = false;
+        own.addEventListener('play', () => show(true));
+        own.addEventListener('pause', () => show(false));
+        own.addEventListener('timeupdate', () => {
+          seek.value = own.duration ? own.currentTime / own.duration : 0;
+          seek.style.setProperty('--fill', seek.value * 100 + '%');
+          clock.textContent = time(own.currentTime);
+        });
+        own.addEventListener('error', () => {
+          show(false);
+          say('This file won’t play. Copy-protected songs and some formats don’t work.');
+        });
+        seek.addEventListener('input', () => { if (own.duration) own.currentTime = seek.value * own.duration; });
+      }
+      if (own.src) URL.revokeObjectURL(own.src);
+      own.src = URL.createObjectURL(song);
+      setRate(rate);
+      document.getElementById('seekRow').hidden = false;
+      label.textContent = 'Open another song';
+      deck.classList.add('has-song');
+      say(song.name);
+      play();
+    });
+  }
   if (video) {
     // The whole video is one button: tap to play, tap to pause. The browser's own
     // controls are only there without JavaScript.

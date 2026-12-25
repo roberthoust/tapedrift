@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{% assign head_title = page.seo_title | default: page.title | append: " | Tapedrift" %}{% if page.full_title %}{% assign head_title = page.full_title %}{% endif %}
+{% assign head_title = page.title | append: " | Tapedrift" %}{% if page.full_title %}{% assign head_title = page.full_title %}{% endif %}
 {% assign head_description = page.description | default: site.description %}
 <title>{{ head_title | escape }}</title>
 <meta name="description" content="{{ head_description | escape }}">
@@ -24,8 +24,9 @@
 <link rel="icon" type="image/png" href="{{ '/images/site/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/images/site/touch-icon.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-{% if page.home %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tapedrift","url":"{{ '/' | absolute_url }}"}</script>
-<script src="{{ '/assets/demo.js' | relative_url }}" defer></script>{% endif %}
+{% if site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+{% if page.home %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tapedrift","url":"{{ '/' | absolute_url }}"}</script>{% endif %}
+{% if page.deck %}<script src="{{ '/assets/demo.js' | relative_url }}" defer></script>{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +38,7 @@
   </nav>
 </header>
 <main id="main">
-{% if page.home %}{{ content }}{% else %}
+{% if page.home or page.wide %}{{ content }}{% else %}
 <article class="prose">
 {{ content }}
 {% if page.guide %}
@@ -45,7 +46,7 @@
   <img src="{{ '/images/site/touch-icon.png' | relative_url }}" width="64" height="64" alt="">
   <div>
     <p><strong>Tapedrift is our music player for iPhone.</strong> It plays the files you own and slows them down like tape. {% if site.app_store_url == "" %}Coming soon to the App Store.{% endif %}</p>
-    <p>{% if site.app_store_url != "" %}<a href="{{ site.app_store_url }}">Download on the App Store</a>{% else %}<a href="{{ '/' | relative_url }}">Hear a beat slow down on the home page</a>{% endif %}</p>
+    <p>{% if site.app_store_url != "" %}<a href="{{ site.app_store_url }}">Download on the App Store</a>{% elsif site.signup_url != "" %}<a href="{{ site.signup_url }}">Email me when it's out</a>{% else %}<a href="{{ '/' | relative_url }}">Hear a beat slow down on the home page</a>{% endif %}</p>
   </div>
 </aside>
 {% endif %}
@@ -57,8 +58,11 @@
     <nav aria-label="Footer">
       <a href="{{ '/support/' | relative_url }}">Support</a>
       <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
-      <a href="{{ '/slow-down-a-song-on-iphone/' | relative_url }}">Slow down a song</a>
+      <a href="{{ '/slow-down-a-song-online/' | relative_url }}">Slow down a song online</a>
+      <a href="{{ '/slow-down-a-song-on-iphone/' | relative_url }}">Slow down a song on iPhone</a>
       <a href="{{ '/play-flac-on-iphone/' | relative_url }}">Play FLAC files</a>
+      <a href="{{ '/play-mp3-on-iphone/' | relative_url }}">Play MP3 files</a>
+      <a href="{{ '/make-a-slowed-song/' | relative_url }}">Make a slowed song</a>
       <a href="{{ '/slowed-and-screwed-music/' | relative_url }}">Slowed and screwed, explained</a>
       <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>
     </nav>

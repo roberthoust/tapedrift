@@ -1,7 +1,8 @@
 ---
 title: How to slow down a song on iPhone
 permalink: /slow-down-a-song-on-iphone/
-description: "The Music app has no speed control for songs. Here is what works on iPhone, how much to slow a song, and when to keep the original pitch."
+full_title: "Slow down a song on iPhone: Apple Music, Spotify, files"
+description: "What works for your own files, Apple Music and Spotify on iPhone, how much to slow a song, and when to keep the original pitch."
 ---
 
 # How to slow down a song on iPhone
@@ -18,9 +19,17 @@ An MP3, M4A, WAV or FLAC file is the easiest case, because a player app can chan
 
 In Tapedrift you add the folder once, play a song and tap **−** on the tape control. Each tap is 0.05× slower. Changing speed is free for 3 songs a day.
 
-## If the song is on a streaming service
+No app yet? [Slow down a file in your browser]({{ '/slow-down-a-song-online/' | relative_url }}). It works in Safari on iPhone.
 
-Streamed songs and downloads made inside a streaming app are copy-protected, so file players, including Tapedrift, can't open them. Some third-party App Store apps connect to an Apple Music subscription and change its playback speed. Check in their description that they support your service before you pay.
+## Apple Music
+
+Apple's Music app can't change the speed of a song. Some App Store apps connect to your Apple Music subscription and play its songs slower. Check in the description that the app supports Apple Music, and whether it can lower the pitch as well as the speed, before you pay.
+
+## Spotify
+
+Spotify's speed button is for podcasts and audiobooks. As of December 2026 we found no speed setting for songs in its iPhone app. If an artist has released an official slowed version, searching for the title plus "slowed" is the easiest way to find it.
+
+Songs downloaded inside Spotify or Apple Music are copy-protected, so file players, including Tapedrift, can't open them.
 
 ## If you're learning the song
 

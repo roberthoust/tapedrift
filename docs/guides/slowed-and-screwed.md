@@ -36,4 +36,4 @@ Somewhere around 60 to 70 BPM is a common target for a screwed feel. Start at 0.
 
 ## Doing it on an iPhone
 
-Tapedrift slows songs you have as files, with pitch following speed like tape. It doesn't chop. For other ways, see [how to slow down a song on iPhone]({{ '/slow-down-a-song-on-iphone/' | relative_url }}).
+Tapedrift slows songs you have as files, with pitch following speed like tape. It doesn't chop. You can [try it in your browser]({{ '/slow-down-a-song-online/' | relative_url }}) with a file of your own. For other ways, see [how to slow down a song on iPhone]({{ '/slow-down-a-song-on-iphone/' | relative_url }}).

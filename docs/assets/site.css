@@ -59,6 +59,32 @@ input[type=range]::-moz-range-thumb{width:34px;height:44px;border:0;border-radiu
 .playing .i-pause{display:inline}
 .hint{margin:12px auto 0;font-size:.95rem;color:var(--cream);min-height:1.5em;width:fit-content;max-width:100%;padding:2px 14px;border-radius:16px;background:var(--bg)}
 
+.deck+.signup,.hero-copy .signup{margin:22px 0 0}
+.signup{margin:0}
+.on-phone{display:none}
+.seek{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:4px 14px 0}
+.seek[hidden]{display:none}
+.seek .small{font-variant-numeric:tabular-nums;min-width:3em;text-align:left}
+.pick{position:relative;display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-bottom:10px;padding:0 26px;border:2px solid var(--amber);border-radius:30px;background:var(--amber);color:var(--ink);font-weight:700;font-size:1.125rem;cursor:pointer}
+.pick:hover{border-color:#FFC677;background:#FFC677}
+.tool .play{width:100%;background:var(--panel);color:var(--cream)}
+.has-song .play{background:var(--cream);color:var(--ink)}
+/* Once a song is open, Play moves up and "Open another song" drops below it. */
+.tool .deck{display:flex;flex-direction:column}
+.has-song .pick{order:1;margin:10px 0 0;background:none;color:var(--amber)}
+.tool .hint{order:2}
+.seek input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-6px;border-radius:50%;background:var(--cream)}
+.seek input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--cream)}
+.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
+.pick:focus-within{outline:3px solid var(--cream);outline-offset:3px}
+.tool{max-width:620px;margin:0 auto;padding:clamp(8px,3vw,40px) var(--pad) 0}
+.tool h1{font-size:clamp(2.4rem,7vw,4rem);margin-bottom:.35em}
+.tool .lede{max-width:none}
+.tool .deck{margin-top:22px}
+.tool .hint{overflow-wrap:anywhere}
+.join{padding-bottom:clamp(64px,9vw,110px)}
+.join p{color:var(--soft);margin:.7em 0 1.2em}
+
 /* Film */
 .film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,7vw,110px);align-items:center;padding-block:clamp(72px,10vw,130px)}
 .film h2{font-size:clamp(2.6rem,7vw,5.2rem);letter-spacing:-.045em}
@@ -135,6 +161,9 @@ details p{color:var(--soft);max-width:62ch}
   .phone{max-width:280px}
   .faq,.guides{grid-template-columns:minmax(0,1fr)}
   .play{width:100%}
+  .on-wide{display:none}
+  .on-phone{display:block}
+  .signup .button{width:100%}
 }
 @media (max-width:480px){h1{font-size:min(3.35rem,14vw)}body{font-size:1.0625rem}table{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
