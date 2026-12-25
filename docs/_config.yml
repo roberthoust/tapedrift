@@ -1,10 +1,29 @@
-# GitHub Pages site for Tapedrift's public pages (privacy policy, support).
-# Served from the `docs` folder of `main`.
+# GitHub Pages site for Tapedrift. Served from the `docs` folder of `main`.
 title: Tapedrift
 description: A music player for the music you own.
-theme: jekyll-theme-primer
+
+# Address of the site. When tapedrift.app is connected in GitHub's Pages settings, change to:
+#   url: https://tapedrift.app
+#   baseurl: ""
+url: https://roberthoust.github.io
+baseurl: /tapedrift
+
+# Launch day: paste the App Store link and the app's number. Every "Coming soon" becomes a
+# download button, and iPhone Safari shows Apple's own app banner.
+app_store_url: ""
+app_store_id: ""
+
+# Optional link to an email signup page. Empty = no signup shown.
+# Update the privacy policy before filling this in.
+signup_url: ""
 
 # Shown on every page that needs a contact. Change it here only.
 support_email: tapedrift@icloud.com
 developer: Robert Houst
 privacy_effective_date: December 16, 2026
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+  - scope: { path: guides }
+    values: { guide: true }
