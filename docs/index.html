@@ -51,9 +51,12 @@ description: "Tapedrift is an iPhone music player that slows songs down like tap
     <h2>Now it hits.</h2>
     <p>In this 23-second video, a song plays at full speed, then slows to 0.70×. After that, you get a quick look around the library. The artists and albums shown are made up.</p>
   </div>
+  <div class="screen">
   <video controls playsinline preload="none" width="720" height="1280" poster="{{ '/media/tapedrift-poster.jpg' | relative_url }}" aria-label="Tapedrift video: a song slows from 1.00× to 0.70×, followed by the library, an album and the price">
     <source src="{{ '/media/tapedrift.mp4' | relative_url }}" type="video/mp4">
   </video>
+  <button type="button" class="watch" id="watch" hidden><span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play video</span></button>
+  </div>
 </section>
 
 <section class="wrap features" aria-label="What Tapedrift does">

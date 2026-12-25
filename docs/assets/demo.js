@@ -126,6 +126,23 @@
   ['pointerup', 'pointercancel'].forEach(name => cassette.addEventListener(name, () => { grab = null; }));
 
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  if (video) video.addEventListener('play', pause);
+  if (video) {
+    // The whole video is one button: tap to play, tap to pause. The browser's own
+    // controls are only there without JavaScript.
+    const watch = document.getElementById('watch');
+    const update = () => {
+      watch.classList.toggle('on', !video.paused);
+      watch.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    };
+    video.controls = false;
+    watch.hidden = false;
+    watch.addEventListener('click', () => {
+      if (video.paused) video.play().catch(update); else video.pause();
+    });
+    video.addEventListener('play', () => { pause(); update(); });
+    video.addEventListener('pause', update);
+    video.addEventListener('ended', () => { video.load(); update(); }); // Back to the cover image.
+    update();
+  }
   setRate(1);
 })();

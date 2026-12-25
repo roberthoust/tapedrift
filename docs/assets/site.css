@@ -65,6 +65,15 @@ input[type=range]::-moz-range-thumb{width:34px;height:44px;border:0;border-radiu
 .film-copy p{max-width:40ch;color:var(--soft);margin-top:1.2em}
 .film video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:28px;background:#000}
 
+.screen{position:relative}
+.watch{position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:28px;background:none;color:var(--ink);font-family:inherit;font-weight:700;font-size:1.25rem;line-height:1;cursor:pointer;touch-action:manipulation}
+.watch[hidden]{display:none}
+/* Sits exactly over the player buttons in the cover image, so there is one thing to tap. */
+.watch span{position:absolute;left:12%;right:12%;top:41.4%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:10px;height:76px;border-radius:38px;background:var(--amber)}
+.watch:hover span{background:#FFC677}
+.watch.on span{visibility:hidden}
+.watch svg{fill:currentColor}
+
 /* Features */
 .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:0 clamp(72px,10vw,130px)}
 .features h2{font-size:clamp(1.5rem,2.3vw,1.85rem);margin:28px 0 10px}
@@ -121,7 +130,7 @@ details p{color:var(--soft);max-width:62ch}
   .cassette{width:88%;margin:0 auto}
   .fader{margin:8px 0 12px;padding:6px 8px 4px}
   .film{grid-template-columns:minmax(0,1fr)}
-  .film video{max-width:320px;margin:0 auto}
+  .screen{width:100%;max-width:320px;margin:0 auto}
   .features{grid-template-columns:minmax(0,1fr);gap:64px}
   .phone{max-width:280px}
   .faq,.guides{grid-template-columns:minmax(0,1fr)}
