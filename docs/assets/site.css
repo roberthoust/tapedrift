@@ -102,6 +102,10 @@ input[type=range]::-moz-range-thumb{width:34px;height:44px;border:0;border-radiu
 .film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,7vw,110px);align-items:center;padding-block:clamp(72px,10vw,130px)}
 .film h2{font-size:clamp(2.6rem,7vw,5.2rem);letter-spacing:-.045em}
 .film-copy p{max-width:40ch;color:var(--soft);margin-top:1.2em}
+.video-text{margin-top:20px;border-bottom:0}
+.video-text summary{font-size:1rem;padding:12px 0}
+.video-text ol{color:var(--soft);max-width:44ch;margin:.6em 0 0;padding-left:1.3em}
+.video-text li{margin-top:.45em}
 .film video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:28px;background:#000}
 
 .screen{position:relative}

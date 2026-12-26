@@ -32,7 +32,7 @@ Tap **Settings → Refresh Files** first: songs that were only moved or renamed 
 A one-time purchase (no subscription) that unlocks the **equalizer**, **speed & pitch** for every song, and **Dropbox**. Without Pro you can use speed & pitch on 3 songs a day.
 
 ### I bought Pro but it's locked.
-Open **Settings → Restore Purchases** while signed in with the same Apple ID you bought it with. Pro is shared with your Family Sharing group.
+Open **Settings → Restore Purchases** while signed in with the same Apple Account you bought it with. Pro is shared with your Family Sharing group.
 
 ### How do I get a refund?
 Refunds are handled by Apple: visit [reportaproblem.apple.com](https://reportaproblem.apple.com).
