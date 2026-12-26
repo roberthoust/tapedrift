@@ -26,13 +26,7 @@ An iPhone music player for the music you own. Point it at a folder in the Files 
 
 Designed and built by Robert Houst with Swift, SwiftUI, AVAudioEngine, SQLite (GRDB) and StoreKit 2. There's no server.
 
-```mermaid
-flowchart LR
-  F[Local file] --> P[Player node]
-  D[Dropbox stream] --> P2[Streaming player]
-  P --> E[EQ] --> V[Varispeed] --> T[Time and pitch] --> R[Reverb] --> L[Limiter] --> O[Output]
-  P2 --> C[Its own copy of the same chain] --> O
-```
+**The sound path:** file → player → equalizer → varispeed → time and pitch → reverb → limiter → output. Dropbox streams run through their own copy of the same chain, so both sound alike.
 
 | Area | Approach |
 | --- | --- |
@@ -53,7 +47,7 @@ flowchart LR
 
 ## Code samples
 
-The app's source is private because it's a commercial product. These files are copied from it. They depend on other parts of the app, so they don't build on their own.
+The app's source is private because it's a commercial product. These files were copied from it during development, so the app's current versions may differ. They depend on other parts of the app and don't build on their own.
 
 | File | Shows |
 | --- | --- |
