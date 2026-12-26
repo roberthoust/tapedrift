@@ -6,7 +6,7 @@ description: "Make a slowed or slowed + reverb version of a song with free softw
 
 # How to make a slowed version of a song
 
-First decide whether you need a new file. If you only want to **hear** a song slowed, you don't: a player with a speed control does it live. You can [try that in your browser]({{ '/slow-down-a-song-online/' | relative_url }}) now.
+First decide whether you need a new file. If you only want to **hear** a song slowed, you don't: a player with a speed control does it live. You can [try that in your browser]({{ '/slow-down-a-song-online/' | relative_url }}) now, and the Tapedrift app has a **Slowed + Reverb** button too.
 
 If you want a file to keep or edit, here's how to do it for free on a computer.
 

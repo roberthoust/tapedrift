@@ -12,7 +12,7 @@ Designed and built by Robert Houst with Swift, SwiftUI, AVAudioEngine, SQLite (G
 <img src="docs/images/01-speed.png" width="200" alt="Player with the tape speed control">
 <img src="docs/images/02-library.png" width="200" alt="Library">
 <img src="docs/images/03-equalizer.png" width="200" alt="Equalizer with vertical faders">
-<img src="docs/images/04-album.png" width="200" alt="An album">
+<img src="docs/images/04-reverb.png" width="200" alt="Tape deck screen with speed, pitch and reverb">
 </p>
 
 <sub>Screenshots use made-up artists and drawn covers.</sub>
@@ -23,8 +23,9 @@ Designed and built by Robert Houst with Swift, SwiftUI, AVAudioEngine, SQLite (G
 
 - **Your files, where they are:** folders from On My iPhone, iCloud Drive or a connected drive, with access kept through security-scoped bookmarks.
 - **A library that tidies itself:** missing artists, albums, years, track numbers and covers are filled in from file tags, folder names, MusicBrainz and the Cover Art Archive, in the background.
-- **Speed & pitch and a 5-band equalizer**, applied live to local and streamed songs.
-- **Dropbox streaming:** songs start in about a second, or download for offline listening.
+- **Speed, pitch, reverb and a 5-band equalizer**, applied live to local and streamed songs.
+- **Dropbox streaming:** songs start in about a second, and albums, folders or playlists can be saved for offline.
+- **Gapless playback:** the next song is scheduled on the same player before the current one ends.
 - **Playlists, search, sorting**, lock screen controls, interruption and headphone handling.
 - **Tapedrift Pro:** a one-time purchase, no subscription.
 
@@ -34,14 +35,14 @@ Designed and built by Robert Houst with Swift, SwiftUI, AVAudioEngine, SQLite (G
 | --- | --- |
 | Import | Walks the folder, reads tags with the async AVFoundation APIs four files at a time, and shows songs right away. Online lookups follow at one per second (MusicBrainz's limit) and update songs in place. |
 | Storage | SQLite with versioned migrations. Songs store a folder key plus a relative path, so a moved app container doesn't force a rescan. Cover art is stored once per image, keyed by its SHA-256. |
-| Playback | One `AVAudioEngine` graph: player → 5-band EQ → time and pitch → output. Streamed songs run through a second player with the same settings. |
+| Playback | One `AVAudioEngine` graph: player → 5-band EQ → speed and pitch → reverb → limiter → output. Streamed songs run through a second player with the same settings. |
 | Dropbox | OAuth 2 with PKCE and no SDK; tokens in the Keychain. Tags are read with HTTP range requests (the ID3 header, or the MP4 `moov` box) instead of downloading whole files. |
 | Purchases | StoreKit 2 with transaction verification. |
 | Design | One color system for dark and light, VoiceOver labels and adjustable controls, Reduce Motion support. |
 
 ```
-local file:   AVAudioPlayerNode → AVAudioUnitEQ → AVAudioUnitTimePitch → mixer → output
-Dropbox:      streaming player  → its own EQ    → its own TimePitch    → output
+local file:   AVAudioPlayerNode → EQ → Varispeed → TimePitch → Reverb → limiter → mixer → output
+Dropbox:      streaming player  → its own copy of the same chain → output
 ```
 
 ## Problems worth telling about

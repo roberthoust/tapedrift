@@ -29,7 +29,13 @@ Tapedrift only fills in details that are missing from your files, so fixing the 
 Tap **Settings → Refresh Files** first: songs that were only moved or renamed inside the folder keep their place in your playlists. If the folder itself moved, remove it in **Settings → Sources** and add it again from its new location.
 
 ### What's in Tapedrift Pro?
-A one-time purchase (no subscription) that unlocks the **equalizer**, **speed & pitch** for every song, and **Dropbox**. Without Pro you can use speed & pitch on 3 songs a day.
+A one-time purchase (no subscription) that unlocks the **equalizer**, **speed, pitch and reverb** for every song, and **Dropbox**. Without Pro you can use speed, pitch and reverb on 3 songs a day.
+
+### How do I make a song slowed + reverb?
+Play the song, tap the speed display in the player, then choose **Slowed + Reverb**. You can also set speed, pitch and reverb yourself with the dials. Your file isn't changed.
+
+### How do I play Dropbox songs without internet?
+Open an album, folder or playlist with Dropbox songs and tap **Save for Offline**. Everything you've saved is listed under **Offline** in the Library tab. Other Dropbox songs you play are only kept for a while.
 
 ### I bought Pro but it's locked.
 Open **Settings → Restore Purchases** while signed in with the same Apple Account you bought it with. Pro is shared with your Family Sharing group.

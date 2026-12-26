@@ -25,12 +25,12 @@ Tapedrift keeps the following only on your device, inside the app's own storage:
 - Your music library: song titles, artists, albums, years, genres, track numbers, cover art, and where your music files are located.
 - Playlists and the cover images you choose for them.
 - Access to the folders you pick in the Files app, so Tapedrift can play their music.
-- Your settings, such as equalizer presets and theme.
-- Whether you've purchased Tapedrift Pro, and which songs used today's free speed & pitch trial (stored as random identifiers, not song names).
+- Your settings, such as equalizer presets, speed, pitch and reverb, and theme.
+- Whether you've purchased Tapedrift Pro, and which songs used today's free speed, pitch and reverb trial (stored as random identifiers, not song names).
 
 Tapedrift only reads the folders you choose. It doesn't change, move or upload your music files.
 
-Deleting Tapedrift removes this information from your device. One exception: the free speed & pitch trial record is kept in your device's Keychain so the daily trial can't be reset by reinstalling. It contains only random identifiers and a date, and it never leaves your device.
+Deleting Tapedrift removes this information from your device. One exception: the free speed, pitch and reverb trial record is kept in your device's Keychain so the daily trial can't be reset by reinstalling. It contains only random identifiers and a date, and it never leaves your device.
 
 ## Online lookups (MusicBrainz and the Cover Art Archive)
 
@@ -45,7 +45,7 @@ These services are run by the non-profit MetaBrainz Foundation, with the Interne
 
 ## Dropbox (optional, Tapedrift Pro)
 
-If you choose to connect Dropbox, you sign in on Dropbox's own page. Tapedrift never sees your Dropbox password. Tapedrift gets **read-only** access: it can list your folders and stream or download the music you choose to play, and it can't change or delete anything in your Dropbox. The sign-in token is stored in your device's Keychain, and downloaded songs are kept in the app's storage on your device. Nothing from your Dropbox is sent to us. Dropbox's [Privacy Policy](https://www.dropbox.com/privacy) applies to your Dropbox account. You can disconnect Dropbox at any time in Tapedrift's Settings.
+If you choose to connect Dropbox, you sign in on Dropbox's own page. Tapedrift never sees your Dropbox password. Tapedrift gets **read-only** access: it can list your folders and stream or download the music you choose to play, and it can't change or delete anything in your Dropbox. The sign-in token is stored in your device's Keychain, and songs you play or save for offline are kept in the app's storage on your device. Nothing from your Dropbox is sent to us. Dropbox's [Privacy Policy](https://www.dropbox.com/privacy) applies to your Dropbox account. You can disconnect Dropbox at any time in Tapedrift's Settings.
 
 ## Purchases
 
