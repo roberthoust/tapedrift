@@ -1,58 +1,53 @@
-<img src="docs/images/icon.png" width="96" alt="Tapedrift icon">
+<a href="https://tapedrift.app"><img src="docs/images/banner.png" alt="Tapedrift. Your music files, slowed like tape."></a>
 
-# Tapedrift
+An iPhone music player for the music you own. Point it at a folder in the Files app, or at Dropbox, and it builds a tidy library from your MP3, FLAC, M4A, WAV and AIFF files, without copying them. Then slow a song down, and the pitch falls with it, like tape.
 
-An iPhone music player for the music you own. Point it at a folder in the Files app, or at Dropbox, and it builds a tidy library from your MP3, FLAC, M4A, WAV and AIFF files, without copying them.
+**[Website](https://tapedrift.app)** · **[Try the tape in your browser](https://tapedrift.app/slow-down-a-song-online/)** · **[Support](https://tapedrift.app/support/)** · **[Privacy](https://tapedrift.app/privacy/)**
 
-Designed and built by Robert Houst with Swift, SwiftUI, AVAudioEngine, SQLite (GRDB) and StoreKit 2. No accounts, no tracking, no server.
+> **Coming soon to the App Store.** Version 1.0 is being prepared for release.
 
-**Status:** version 1.0 is being prepared for the App Store.
-
-<p>
-<img src="docs/images/01-speed.png" width="200" alt="Player with the tape speed control">
-<img src="docs/images/02-library.png" width="200" alt="Library">
-<img src="docs/images/03-equalizer.png" width="200" alt="Equalizer with vertical faders">
-<img src="docs/images/04-reverb.png" width="200" alt="Tape deck screen with speed, pitch and reverb">
-</p>
+<img src="docs/images/screens.png" alt="Four Tapedrift screens: the player with a song slowed to 0.85×, the tape deck with Slowed + Reverb chosen, the library, and the equalizer">
 
 <sub>Screenshots use made-up artists and drawn covers.</sub>
 
-> The app's source code is private because it's a commercial product. This page explains how it's built and shares a few [code samples](samples/). Reviewing my work for a job? I'm happy to walk you through the full code.
-
 ## What it does
 
-- **Your files, where they are:** folders from On My iPhone, iCloud Drive or a connected drive, with access kept through security-scoped bookmarks.
-- **A library that tidies itself:** missing artists, albums, years, track numbers and covers are filled in from file tags, folder names, MusicBrainz and the Cover Art Archive, in the background.
-- **Speed, pitch, reverb and a 5-band equalizer**, applied live to local and streamed songs.
-- **Dropbox streaming:** songs start in about a second, and albums, folders or playlists can be saved for offline.
-- **Gapless playback:** the next song is scheduled on the same player before the current one ends.
-- **Playlists, search, sorting**, lock screen controls, interruption and headphone handling.
-- **Tapedrift Pro:** a one-time purchase, no subscription.
+| Feature | What you get |
+| --- | --- |
+| **Slowed + reverb** | One tap, or set speed, pitch and reverb yourself while the song plays. |
+| **Your files, where they are** | Folders on your iPhone, in iCloud Drive or on a connected drive. Nothing is copied. |
+| **A library that tidies itself** | Missing artists, albums, years and covers are filled in from tags, folder names, MusicBrainz and the Cover Art Archive. |
+| **Gapless playback** | Mixes and live albums run on without a pause. |
+| **Dropbox** | Songs start in about a second. Save albums, folders or playlists for offline. |
+| **5-band equalizer** | Presets, or your own curve. |
+| **No subscription** | Listening is free. Tapedrift Pro is a one-time purchase. No accounts, ads or tracking. |
 
 ## How it's built
 
+Designed and built by Robert Houst with Swift, SwiftUI, AVAudioEngine, SQLite (GRDB) and StoreKit 2. There's no server.
+
+**The sound path:** file → player → equalizer → varispeed → time and pitch → reverb → limiter → output. Dropbox streams run through their own copy of the same chain, so both sound alike.
+
 | Area | Approach |
 | --- | --- |
-| Import | Walks the folder, reads tags with the async AVFoundation APIs four files at a time, and shows songs right away. Online lookups follow at one per second (MusicBrainz's limit) and update songs in place. |
+| Import | Reads tags with the async AVFoundation APIs four files at a time and shows songs right away. Online lookups follow at one per second, MusicBrainz's limit, and update songs in place. |
 | Storage | SQLite with versioned migrations. Songs store a folder key plus a relative path, so a moved app container doesn't force a rescan. Cover art is stored once per image, keyed by its SHA-256. |
-| Playback | One `AVAudioEngine` graph: player → 5-band EQ → speed and pitch → reverb → limiter → output. Streamed songs run through a second player with the same settings. |
-| Dropbox | OAuth 2 with PKCE and no SDK; tokens in the Keychain. Tags are read with HTTP range requests (the ID3 header, or the MP4 `moov` box) instead of downloading whole files. |
+| Playback | Linked speed and pitch use varispeed, which works like real tape. The next song is scheduled on the same player before the current one ends, and the silence MP3 encoders add is skipped. |
+| Dropbox | OAuth 2 with PKCE and no SDK, with tokens in the Keychain. Tags are read with HTTP range requests instead of downloading whole files. |
 | Purchases | StoreKit 2 with transaction verification. |
-| Design | One color system for dark and light, VoiceOver labels and adjustable controls, Reduce Motion support. |
-
-```
-local file:   AVAudioPlayerNode → EQ → Varispeed → TimePitch → Reverb → limiter → mixer → output
-Dropbox:      streaming player  → its own copy of the same chain → output
-```
+| Design | One color system for dark and light, VoiceOver labels, adjustable controls, large text and Reduce Motion support. |
 
 ## Problems worth telling about
 
-- **Fast start with big libraries.** Loading moved from one large JSON file to SQLite, with artwork stored separately and thumbnails downsized off the main thread. A generated 1,000-song library was ready 0.55 to 1.0 seconds after a cold launch in the simulator.
+- **Fast start with big libraries.** Loading moved from one large JSON file to SQLite, with artwork stored separately and thumbnails downsized off the main thread. The library then fades in once, when its counts and first covers are ready.
 - **Never lose a library.** A damaged database is set aside, never deleted, and rebuilt from the user's folders. Playlists can't be saved until the stored ones have loaded, so a failed read can't overwrite them.
 - **Files move.** Songs that were renamed or moved are recognized during a rescan and keep their place in playlists.
-- **Tests that cover the risky parts.** 45 unit tests (import, migrations, damaged database, Dropbox with a mocked network, purchases against a local StoreKit configuration) and a UI test of the first launch, run on GitHub Actions for every pull request.
+- **Gaps you can measure.** Tests record the engine's output and measure the silence between two songs, at normal speed and slowed down.
+- **Tests that cover the risky parts.** More than 100 unit tests cover import, migrations, a damaged database, playback, Dropbox with a mocked network, and purchases against a local StoreKit configuration. They run on GitHub Actions along with a UI test of the first launch.
 
 ## Code samples
+
+The app's source is private because it's a commercial product. These files were copied from it during development, so the app's current versions may differ. They depend on other parts of the app and don't build on their own.
 
 | File | Shows |
 | --- | --- |
@@ -61,11 +56,7 @@ Dropbox:      streaming player  → its own copy of the same chain → output
 | [DropboxAuth.swift](samples/DropboxAuth.swift) | OAuth 2 with PKCE and a token store built as an actor, so concurrent requests share one refresh |
 | [ArtworkThumbnails.swift](samples/ArtworkThumbnails.swift) | Downsizing covers with ImageIO, with memory and disk caches and shared in-flight work |
 
-They're copied from the app and depend on other parts of it, so they don't build on their own.
-
-## Links
-
-[Support](https://tapedrift.app/support/) · [Privacy policy](https://tapedrift.app/privacy/)
+Reviewing my work for a job? I'm happy to walk you through the full code.
 
 ## License
 
