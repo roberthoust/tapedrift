@@ -49,7 +49,7 @@ If you choose to connect Dropbox, you sign in on Dropbox's own page. Tapedrift n
 
 ## Purchases
 
-Tapedrift Pro is purchased through Apple's App Store. Apple handles the payment; we never see your payment details or Apple ID. Apple's privacy policy applies to purchases.
+Tapedrift Pro is purchased through Apple's App Store. Apple handles the payment; we never see your payment details or Apple Account. Apple's privacy policy applies to purchases.
 
 {% if site.signup_form != "" %}## Launch email list (website only)
 
